@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: serial-realtime-ws
+    runtime: node
+    rootDir: render-ws-server
+    buildCommand: npm install
+    startCommand: npm start
+    plan: free
+    healthCheckPath: /health

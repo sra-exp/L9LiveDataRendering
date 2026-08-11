@@ -1,0 +1,32 @@
+{
+  "name": "usb-serial-data-logger",
+  "version": "1.0.0",
+  "private": true,
+  "main": "electron-main.js",
+  "description": "Cross-platform HTML UI app to read USB serial data and log to txt",
+  "scripts": {
+    "start": "npx http-server ./www -p 5173 -c-1",
+    "mac:list": "node mac-serial-reader.js --list",
+    "mac:read": "node mac-serial-reader.js --baud 921600 --out serial-log.txt",
+    "mac:read:board": "node mac-serial-reader.js --port /dev/cu.usbmodem1102 --baud 921600 --out serial-log.txt --wait-seconds 60",
+    "mac:ui": "env -u ELECTRON_RUN_AS_NODE electron .",
+    "cap:init": "npx cap init usb.serial.logger com.example.usbseriallogger --web-dir=www",
+    "cap:sync": "npx cap sync",
+    "cap:android": "npx cap open android",
+    "cap:ios": "npx cap open ios"
+  },
+  "dependencies": {
+    "@capacitor/core": "^7.4.2",
+    "@capacitor/filesystem": "^7.1.4",
+    "@capacitor/ios": "^7.4.2",
+    "@capacitor/android": "^7.4.2",
+    "serial-bridge-plugin": "file:./serial-bridge-plugin"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.4.2",
+    "electron": "^33.2.0",
+    "http-server": "^14.1.1",
+    "serialport": "^12.0.0",
+    "typescript": "^5.9.2"
+  }
+}

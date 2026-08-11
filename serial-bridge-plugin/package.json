@@ -1,0 +1,27 @@
+{
+  "name": "serial-bridge-plugin",
+  "version": "1.0.0",
+  "description": "Capacitor plugin for USB serial",
+  "main": "dist/plugin.cjs.js",
+  "module": "dist/esm/index.js",
+  "types": "dist/esm/definitions.d.ts",
+  "files": [
+    "dist/",
+    "android/",
+    "ios/",
+    "src/",
+    "SerialBridgePlugin.podspec",
+    "package.json"
+  ],
+  "capacitor": {
+    "android": {
+      "src": "android"
+    },
+    "ios": {
+      "src": "ios"
+    }
+  },
+  "peerDependencies": {
+    "@capacitor/core": "^7.0.0"
+  }
+}

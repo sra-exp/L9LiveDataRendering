@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mac Serial Logger</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header>
+        <h1>Mac Serial Logger</h1>
+        <p>Direct serial connection on macOS. No browser Web Serial.</p>
+      </header>
+
+      <section class="panel controls">
+        <label>
+          Serial Port
+          <div class="row">
+            <select id="portSelect"></select>
+            <button id="refreshBtn" type="button">Refresh</button>
+          </div>
+        </label>
+
+        <label>
+          Baud Rate
+          <input id="baudInput" type="number" value="921600" min="300" step="1" />
+        </label>
+
+        <label>
+          Output TXT File
+          <input id="outPathInput" type="text" value="serial-log.txt" />
+        </label>
+
+        <label>
+          Endpoint URL (optional)
+          <input id="endpointInput" type="url" placeholder="https://example.com/ingest" />
+        </label>
+
+        <label class="check">
+          <input id="appendInput" type="checkbox" checked />
+          Append to existing file
+        </label>
+      </section>
+
+      <section class="actions">
+        <button id="startBtn" class="primary">Start</button>
+        <button id="stopBtn">Stop</button>
+        <button id="clearBtn">Clear View</button>
+      </section>
+
+      <section class="panel status">
+        <strong>Status:</strong> <span id="statusText">Idle</span>
+      </section>
+
+      <section id="warnPanel" class="panel warn" hidden></section>
+
+      <section class="panel logs">
+        <pre id="logView"></pre>
+      </section>
+    </main>
+
+    <script src="./renderer.js"></script>
+  </body>
+</html>

@@ -1,0 +1,27 @@
+[2026-08-11T05:47:28.686Z] App ready on platform=darwin
+[2026-08-11T05:47:28.876Z] Loaded UI: /Users/rsbomb/Documents/iOS Projects /Mac Project/Port Data Reader and pushes the code to end point/desktop/index.html
+[2026-08-11T05:50:06.615Z] App ready on platform=darwin
+[2026-08-11T05:50:06.995Z] Loaded UI: /Users/rsbomb/Documents/iOS Projects /Mac Project/Port Data Reader and pushes the code to end point/desktop/index.html
+[2026-08-11T05:55:55.528Z] App ready on platform=darwin
+[2026-08-11T05:55:55.705Z] Loaded UI: /Users/rsbomb/Documents/iOS Projects /Mac Project/Port Data Reader and pushes the code to end point/desktop/index.html
+[2026-08-11T06:05:14.806Z] Main window closed
+[2026-08-11T06:05:17.921Z] App ready on platform=darwin
+[2026-08-11T06:05:18.123Z] Loaded UI: /Users/rsbomb/Documents/iOS Projects /Mac Project/Port Data Reader and pushes the code to end point/desktop/index.html
+[2026-08-11T06:20:26.875Z] Main window closed
+[2026-08-11T06:20:41.059Z] App ready on platform=darwin
+[2026-08-11T06:20:41.277Z] did-fail-load code=-102 desc=ERR_CONNECTION_REFUSED url=http://localhost:8000/
+[2026-08-11T06:20:41.315Z] unhandledRejection: Error: ERR_CONNECTION_REFUSED (-102) loading 'http://localhost:8000/'
+[2026-08-11T06:21:07.001Z] Main window closed
+[2026-08-11T06:23:17.961Z] App ready on platform=darwin
+[2026-08-11T06:23:18.235Z] did-fail-load code=-102 desc=ERR_CONNECTION_REFUSED url=http://localhost:8000/
+[2026-08-11T06:23:18.281Z] unhandledRejection: Error: ERR_CONNECTION_REFUSED (-102) loading 'http://localhost:8000/'
+[2026-08-11T06:26:09.104Z] App ready on platform=darwin
+[2026-08-11T06:26:09.558Z] Loaded UI: /Users/rsbomb/Documents/iOS Projects /Mac Project/Port Data Reader and pushes the code to end point/desktop/index.html
+[2026-08-11T06:26:34.671Z] Main window closed
+[2026-08-11T06:26:51.046Z] App ready on platform=darwin
+[2026-08-11T06:26:51.239Z] Loaded UI: /Users/rsbomb/Documents/iOS Projects /Mac Project/Port Data Reader and pushes the code to end point/desktop/index.html
+[2026-08-11T06:48:25.267Z] App ready on platform=darwin
+[2026-08-11T06:48:25.627Z] Loaded UI: /Users/rsbomb/Documents/iOS Projects /Mac Project/Port Data Reader and pushes the code to end point/desktop/index.html
+[2026-08-11T06:48:34.857Z] Main window closed
+[2026-08-11T06:50:41.861Z] App ready on platform=darwin
+[2026-08-11T06:50:42.071Z] Loaded UI: /Users/rsbomb/Documents/iOS Projects /Mac Project/Port Data Reader and pushes the code to end point/desktop/index.html
