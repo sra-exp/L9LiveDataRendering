@@ -12,6 +12,41 @@ class RealtimeUploader {
     this.reconnectTimer = null;
     this.flushScheduled = false;
     this.queue = [];
+
+    this.WebSocketImpl = null;
+    this.openState = 1;
+    this.initWebSocketImpl();
+  }
+
+  initWebSocketImpl() {
+    if (typeof globalThis.WebSocket === "function") {
+      this.WebSocketImpl = globalThis.WebSocket;
+      this.openState = typeof globalThis.WebSocket.OPEN === "number"
+        ? globalThis.WebSocket.OPEN
+        : 1;
+      return;
+    }
+
+    try {
+      const wsPkg = require("ws");
+      this.WebSocketImpl = wsPkg.WebSocket || wsPkg;
+      this.openState = typeof this.WebSocketImpl.OPEN === "number"
+        ? this.WebSocketImpl.OPEN
+        : 1;
+    } catch {
+      this.WebSocketImpl = null;
+      this.openState = 1;
+    }
+  }
+
+  onSocket(ws, eventName, handler) {
+    if (typeof ws.addEventListener === "function") {
+      ws.addEventListener(eventName, handler);
+      return;
+    }
+    if (typeof ws.on === "function") {
+      ws.on(eventName, handler);
+    }
   }
 
   setUrl(nextUrl) {
@@ -32,7 +67,7 @@ class RealtimeUploader {
       return;
     }
 
-    if (typeof WebSocket === "undefined") {
+    if (!this.WebSocketImpl) {
       console.warn("[RealtimeUploader] WebSocket is unavailable in this runtime.");
       return;
     }
@@ -40,10 +75,10 @@ class RealtimeUploader {
     this.closedByUser = false;
     console.log(`[RealtimeUploader] Connecting: ${this.url}`);
 
-    const ws = new WebSocket(this.url);
+    const ws = new this.WebSocketImpl(this.url);
     this.ws = ws;
 
-    ws.addEventListener("open", () => {
+    this.onSocket(ws, "open", () => {
       if (this.ws !== ws) return;
       this.connected = true;
       this.reconnectAttempt = 0;
@@ -51,19 +86,31 @@ class RealtimeUploader {
       this.scheduleFlush();
     });
 
-    ws.addEventListener("close", (event) => {
+    this.onSocket(ws, "close", (eventOrCode, maybeReason) => {
       if (this.ws !== ws) return;
       this.connected = false;
       this.ws = null;
-      console.log(`[RealtimeUploader] Disconnected code=${event.code} reason=${event.reason || ""}`);
+
+      let code = 1000;
+      let reason = "";
+      if (typeof eventOrCode === "object" && eventOrCode !== null) {
+        code = Number(eventOrCode.code || 1000);
+        reason = String(eventOrCode.reason || "");
+      } else {
+        code = Number(eventOrCode || 1000);
+        reason = String(maybeReason || "");
+      }
+
+      console.log(`[RealtimeUploader] Disconnected code=${code} reason=${reason}`);
       if (!this.closedByUser) {
         this.scheduleReconnect();
       }
     });
 
-    ws.addEventListener("error", (event) => {
+    this.onSocket(ws, "error", (event) => {
       if (this.ws !== ws) return;
-      console.log("[RealtimeUploader] Socket error", event?.message || "");
+      const msg = event?.message || event?.error?.message || "";
+      console.log("[RealtimeUploader] Socket error", msg);
     });
   }
 
@@ -139,7 +186,7 @@ class RealtimeUploader {
   }
 
   flushQueue() {
-    if (!this.connected || !this.ws || this.ws.readyState !== WebSocket.OPEN) {
+    if (!this.connected || !this.ws || this.ws.readyState !== this.openState) {
       return;
     }
 
