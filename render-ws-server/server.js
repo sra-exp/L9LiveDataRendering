@@ -47,8 +47,8 @@ function toBufferMessage(raw, isBinary) {
 wss.on("connection", (socket, req) => {
   const remote = req.socket?.remoteAddress || "unknown";
   clients.add(socket);
-  console.log(`[ws] connected from ${remote}`);
-  console.log(`[ws] clients connected=${clients.size}`);
+  // console.log(`[ws] connected from ${remote}`);
+  // console.log(`[ws] clients connected=${clients.size}`);
 
   socket.on("message", (raw, isBinary) => {
     const messageBuffer = toBufferMessage(raw, isBinary);
@@ -58,9 +58,9 @@ wss.on("connection", (socket, req) => {
       const payload = JSON.parse(text);
       const timestamp = String(payload.timestamp || "");
       const data = String(payload.data || "");
-      console.log(`[serial] ${timestamp} ${data}`);
+      console.log(`${data}`);
     } catch {
-      console.log(`[serial-raw] ${text}`);
+      // console.log(`[serial-raw] ${text}`);
     }
 
     let delivered = 0;
@@ -77,7 +77,7 @@ wss.on("connection", (socket, req) => {
         client.send(messageBuffer, { binary: Boolean(isBinary) });
         delivered += 1;
       } catch (err) {
-        console.log(`[ws] broadcast send error: ${err?.message || err}`);
+        // console.log(`[ws] broadcast send error: ${err?.message || err}`);
         removeClient(client);
         try {
           client.terminate();
@@ -86,7 +86,7 @@ wss.on("connection", (socket, req) => {
       }
     }
 
-    console.log(`[ws] broadcast delivered=${delivered}`);
+    // console.log(`[ws] broadcast delivered=${delivered}`);
   });
 
   socket.on("close", (code, reason) => {
@@ -96,13 +96,13 @@ wss.on("connection", (socket, req) => {
   });
 
   socket.on("error", (err) => {
-    console.log(`[ws] socket error: ${err.message}`);
+    // console.log(`[ws] socket error: ${err.message}`);
     removeClient(socket);
     try {
       socket.terminate();
     } catch {
     }
-    console.log(`[ws] clients connected=${clients.size}`);
+    // console.log(`[ws] clients connected=${clients.size}`);
   });
 });
 
@@ -126,6 +126,6 @@ server.on("upgrade", (req, socket, head) => {
 });
 
 server.listen(PORT, () => {
-  console.log(`[boot] listening on port ${PORT}`);
-  console.log("[boot] websocket endpoint path: /ws");
+  // console.log(`[boot] listening on port ${PORT}`);
+  // console.log("[boot] websocket endpoint path: /ws");
 });
